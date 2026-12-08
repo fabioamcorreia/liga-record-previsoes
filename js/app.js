@@ -573,7 +573,9 @@
     const baseBest = S.baseById ? LRModel.bestXI(S.squad.map(id => S.baseById[id]).filter(Boolean)) : null;
     // league = melhor onze que o modelo escolhe entre todos os jogadores da liga, sem limite de orçamento
     const lgBest = LRModel.bestXI((S.projBase || S.proj).players.filter(p => !p.missing));
-    const snap = { j, close, ...lineup(L), alt: baseBest ? lineup(lineupFromBest(baseBest, coachList), S.baseById) : lineup(bestL), ...(baseBest ? { altIA: lineup(bestL) } : {}),
+    const inL = new Set([...L.xi, ...L.bench]);
+    const rest = (S.squad || []).filter(id => !inL.has(id) && S.byId[id]).map(id => { const p = S.byId[id]; return { id, n: p.name, t: p.team, pos: p.pos, pts: +p.pts.toFixed(2) }; });
+    const snap = { j, close, ...lineup(L), rest, alt: baseBest ? lineup(lineupFromBest(baseBest, coachList), S.baseById) : lineup(bestL), ...(baseBest ? { altIA: lineup(bestL) } : {}),
       ...(lgBest ? { league: lineup(lineupFromBest(lgBest, coachList), S.baseById || S.byId) } : {}) };
     if (old && JSON.stringify({ ...old, official: undefined, saved: undefined }) === JSON.stringify(snap)) return;
     S.history[j] = { ...snap, saved: new Date().toISOString(), official: old?.official ?? null }; save();
@@ -621,6 +623,25 @@
     const rnd = j => (j > LRModel.ROUND_OFFSET ? `ronda ${j - LRModel.ROUND_OFFSET}` : 'experimental');
     const status = h => (Date.now() < h.close ? 'por jogar' : 'à espera do PDF');
     const star = h => (h.sim ? '<sup class="muted">*</sup>' : '');
+    // J13: guardada antes de existir h.rest e sem transferências desde então, por isso o plantel atual é o dessa jornada (só com o real)
+    const REST_FROM_SQUAD = new Set([13]);
+    const restHtml = (h, re) => {
+      const pts = id => S.cal?.lrByPid[id]?.pts?.[h.j];
+      const inUse = new Set([...h.xi, ...h.bench].map(p => p.id));
+      const subIn = new Map((re?.rows || []).filter(r => r.sub).map(r => [r.sub.id, r.n]));
+      const others = h.rest || (REST_FROM_SQUAD.has(h.j) ? (S.squad || []).filter(id => !inUse.has(id) && S.byId[id]).map(id => ({ id, n: S.byId[id].name, t: S.byId[id].team, pos: S.byId[id].pos, pts: null })) : []);
+      const rows = [...h.bench.map(p => ({ ...p, bench: true })), ...others.slice().sort((a, b) => 'GDMF'.indexOf(a.pos) - 'GDMF'.indexOf(b.pos) || (b.pts ?? 0) - (a.pts ?? 0))];
+      const hasReal = !!re;
+      return `<h3 style="margin:14px 0 6px">Resto do plantel</h3>
+        <table><tr><th>Pos.</th><th>Jogador</th><th class="num">Esperado</th><th class="num">Real</th><th class="num">Real − Esp.</th><th></th></tr>
+        ${rows.map(r => { const real = hasReal ? pts(r.id) ?? null : null;
+          return `<tr><td>${posTag(r.pos)}</td><td>${esc(r.n)} <span class="muted">${esc(r.t)}</span></td>
+          <td class="num">${r.pts == null ? '–' : fmt(r.pts)}</td><td class="num">${real == null ? '–' : `<b>${real}</b>`}</td>
+          <td class="num">${real == null || r.pts == null ? '–' : dTag(+(real - r.pts).toFixed(1))}</td>
+          <td class="muted">${r.bench ? `suplente ${h.bench.findIndex(b => b.id === r.id) + 1}${subIn.has(r.id) ? ` · entrou por ${esc(subIn.get(r.id))}` : ''}` : ''}</td></tr>`; }).join('')}
+        </table>
+        ${h.rest ? '' : REST_FROM_SQUAD.has(h.j) ? '<p class="note">Nesta jornada a app ainda não guardava o esperado dos restantes jogadores: só o real.</p>' : '<p class="note">Os restantes jogadores do plantel só aparecem a partir da jornada 14 (antes disso a app não os guardava).</p>'}`;
+    };
     const detail = ({ h, re, ra, lg, rl }) => {
       const rows = re ? re.rows : h.xi.map(p => ({ ...p, cap: p.id === h.captain }));
       const note = r => (!re || r.played ? '' : r.sub ? `não jogou → entrou ${esc(r.sub.n)} (${r.sub.real})` : 'não jogou, sem suplente');
@@ -633,6 +654,7 @@
         ${h.coach ? `<tr><td><span class="tag q">TR</span></td><td>Treinador ${esc(re?.coachName || '')} <span class="muted">${esc(h.coach.t)}</span></td>
           <td class="num">${fmt(h.coach.pts)}</td><td class="num">${re ? `<b>${re.coach ?? '–'}</b>` : '–'}</td><td></td></tr>` : ''}
         </table><p class="note">Banco (por ordem): ${h.bench.map(b => `${esc(b.n)} (${POSN[b.pos]})`).join(' · ')}</p>
+        ${restHtml(h, re)}
         ${a ? `<p class="note"><b>Onze do modelo</b> (${esc(a.formation)}, capitão ${esc(capA?.n || '–')}, treinador ${esc(a.coach?.t || '–')}): esperado ${fmt(a.exp)}${ra ? `, real <b>${ra.total}</b>` : ''}.
           ${out.length || inn.length ? `Mudava: sai ${out.map(p => esc(p.n)).join(', ') || '—'} · entra ${inn.map(p => esc(p.n)).join(', ') || '—'}.` : 'Os mesmos 11.'}</p>` : ''}
         ${showLg && lg ? `<p class="note"><b>Melhor onze da liga</b> (${esc(lg.formation)}, capitão ${esc(lg.xi.find(p => p.id === lg.captain)?.n || '–')}, treinador ${esc(lg.coach?.t || '–')}): esperado ${fmt(lg.exp)}${rl ? `, real <b>${rl.total}</b>` : ''}. ${lg.xi.map(p => esc(p.n)).join(', ')}.</p>` : ''}`;
