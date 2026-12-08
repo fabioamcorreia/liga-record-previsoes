@@ -623,13 +623,13 @@
     const rnd = j => (j > LRModel.ROUND_OFFSET ? `ronda ${j - LRModel.ROUND_OFFSET}` : 'experimental');
     const status = h => (Date.now() < h.close ? 'por jogar' : 'à espera do PDF');
     const star = h => (h.sim ? '<sup class="muted">*</sup>' : '');
-    // J13: guardada antes de existir h.rest e sem transferências desde então, por isso o plantel atual é o dessa jornada (só com o real)
-    const REST_FROM_SQUAD = new Set([13]);
+    // J13 foi guardada antes de existir h.rest: esperado recalculado com os dados da app no fecho (4/12 09:14), igual ao onze guardado
+    const REST_SEED = { 13: { 981586: 2.36, 832672: -0.55, 1214249: 2.4, 943713: 2.64, 342981: -0.63, 1105857: 2.97, 1410239: 2.22, 190151: -1 } };
     const restHtml = (h, re) => {
       const pts = id => S.cal?.lrByPid[id]?.pts?.[h.j];
-      const inUse = new Set([...h.xi, ...h.bench].map(p => p.id));
       const subIn = new Map((re?.rows || []).filter(r => r.sub).map(r => [r.sub.id, r.n]));
-      const others = h.rest || (REST_FROM_SQUAD.has(h.j) ? (S.squad || []).filter(id => !inUse.has(id) && S.byId[id]).map(id => ({ id, n: S.byId[id].name, t: S.byId[id].team, pos: S.byId[id].pos, pts: null })) : []);
+      const seed = REST_SEED[h.j];
+      const others = h.rest || (seed ? Object.entries(seed).filter(([id]) => S.byId[id]).map(([id, e]) => ({ id: +id, n: S.byId[id].name, t: S.byId[id].team, pos: S.byId[id].pos, pts: e })) : []);
       const rows = [...h.bench.map(p => ({ ...p, bench: true })), ...others.slice().sort((a, b) => 'GDMF'.indexOf(a.pos) - 'GDMF'.indexOf(b.pos) || (b.pts ?? 0) - (a.pts ?? 0))];
       const hasReal = !!re;
       return `<h3 style="margin:14px 0 6px">Resto do plantel</h3>
@@ -640,7 +640,7 @@
           <td class="num">${real == null || r.pts == null ? '–' : dTag(+(real - r.pts).toFixed(1))}</td>
           <td class="muted">${r.bench ? `suplente ${h.bench.findIndex(b => b.id === r.id) + 1}${subIn.has(r.id) ? ` · entrou por ${esc(subIn.get(r.id))}` : ''}` : ''}</td></tr>`; }).join('')}
         </table>
-        ${h.rest ? '' : REST_FROM_SQUAD.has(h.j) ? '<p class="note">Nesta jornada a app ainda não guardava o esperado dos restantes jogadores: só o real.</p>' : '<p class="note">Os restantes jogadores do plantel só aparecem a partir da jornada 14 (antes disso a app não os guardava).</p>'}`;
+        ${h.rest || seed ? '' : '<p class="note">Os restantes jogadores do plantel só aparecem a partir da jornada 14 (antes disso a app não os guardava).</p>'}`;
     };
     const detail = ({ h, re, ra, lg, rl }) => {
       const rows = re ? re.rows : h.xi.map(p => ({ ...p, cap: p.id === h.captain }));
