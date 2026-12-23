@@ -51,6 +51,17 @@ for f in sys.argv[2:]:
             out[section].append({"r": rnd, "j": j, "n": m.group(1).strip(), "c": club, "p": int(m.group(3))})
             rest = rest[m.end():].strip()
 
+# Jornadas que só existem no ficheiro atual (ex.: transcritas de uma imagem, "prov") ficam até chegar o PDF
+try:
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        old = json.load(fh)
+except (FileNotFoundError, ValueError):
+    old = {}
+have = {x["j"] for x in out["jds"]}
+for k in out:
+    out[k] = [x for x in old.get(k, []) if x["j"] not in have] + out[k]
+out["jds"].sort(key=lambda x: x["j"])
+
 with open(sys.argv[1], "w", encoding="utf-8") as fh:
     json.dump(out, fh, ensure_ascii=False)
 print({k: len(v) for k, v in out.items()})

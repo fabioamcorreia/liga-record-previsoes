@@ -95,23 +95,42 @@ js/history-seed.js             onzes das jornadas 6-10 (screenshots) + simulaç�
 collector/sofascore-collector.js  função ligaRecordCollector(); a app gera com ela o marcador "Liga Record ⚽" (bookmarklet).
                                No sofascore.com: envia os dados à app por postMessage (botão "Atualizar Sofascore") ou descarrega .json
 js/pdf-import.js               lê os PDFs no browser (pdf.js 3.11.174 da cdnjs, worker na própria página); igual ao parser Python
-pdfs/                          guardar aqui os PDFs semanais (botão "Atualizar pontuações (PDFs)" lê esta pasta)
+pdfs/                          guardar aqui os PDFs semanais (o botão "Atualizar" das Pontuações lê esta pasta)
 scripts/serve.js               servidor local opcional (node scripts/serve.js . 8765)
 manifest.json, sw.js, icons/   app instalável no telemóvel (Android: "Adicionar ao ecrã principal"); sw = rede primeiro, cache offline
 data/sync.json                 gerado pelo botão "Publicar" (PC): dados + plantel; o site no telemóvel aplica-o ao abrir se for mais recente
 publicar.bat                   git add/commit/push → GitHub Pages (o .gitignore exclui pdfs/ porque os emails têm nome e email do utilizador)
 scripts/parse_pontuacoes.py    PDFs "Liga Record - Pontuações" → data/pontuacoes.json (pdfplumber)
-data/pontuacoes.json           pontuações oficiais por ronda (todos os jogadores e treinadores)
+data/pontuacoes.json           pontuações oficiais por ronda (todos os jogadores e treinadores). **Fonte única**: a app no PC lê-o ao abrir;
+                               o botão "Atualizar" junta-lhe os PDFs de pdfs/ (os PDFs substituem as suas jornadas, as provisórias
+                               sem PDF ficam) e grava-o; o parser Python faz a mesma junção. O telemóvel recebe-o pelo sync.json.
+scripts/calibrar.js            recalibra a nota Record e o desvio LR por equipa (sync.json + pontuacoes.json) e mostra as jornadas de cada fonte
 ```
+
+## Sempre que entram dados novos (obrigatório, sem esperar pedido)
+
+**A. Pontuações (PDF ou imagem)**
+1. Correr o parser com **todos** os PDFs de `pdfs/` e de `C:\Users\fcorreia\Downloads\Gmail - Liga Record - Pontuações*.pdf`:
+   `python scripts/parse_pontuacoes.py data/pontuacoes.json pdfs/*.pdf` (usar `python` sem `-I`; o Python da Microsoft Store não vê a pasta Temp). Copiar antes o JSON para a pasta Temp.
+2. Confirmar que não há buracos: as jornadas em `data/pontuacoes.json` têm de ir da 2 até à última jornada jogada. Se faltar alguma, dizer qual e pedir o PDF.
+3. **Só imagem (o email ainda não chegou):** transcrever para `j`/`r` da jornada (`r = j − 5`), com 3 confirmações antes de gravar: cada nome+clube existe na jornada anterior (as diferenças são mostradas), a contagem por clube é igual à da jornada anterior, sem duplicados. Grava-se diretamente em `data/pontuacoes.json` com `prov: true` no `jds` da jornada (a app mostra "provisória"); o PDF substitui-a quando chegar (parser ou botão "Atualizar").
+4. Correr `node scripts/calibrar.js` e comparar com os coeficientes desta página; atualizar o texto se mudarem muito (>0,1 num coeficiente ou desvio LR de equipa ±0,3).
+5. Histórico: pontos reais da jornada (onze do utilizador, `alt` e `altIA`) e, com 3+ jornadas novas, rever se as correções da IA ajudam.
+
+**B. Dados do Sofascore (coletor)**
+1. No browser integrado, abrir https://www.sofascore.com/ e correr o coletor (com `window.__LR_NO_DOWNLOAD = true` fica em `window.__ligaRecordData`), ou pedir ao utilizador para o correr no Chrome dele. Não chamar a API do Sofascore por curl/Python (bloqueado).
+2. Confirmar a data e que `data.rounds` inclui a última jornada jogada e `meta.nextRound` é a próxima. Se não, pedir para correr de novo antes de recomendar. A calibração da nota só usa jornadas que existam nos dois lados (pontuações e Sofascore): dizer quantas ficaram de fora.
+3. Correr `node scripts/calibrar.js` outra vez (agora com os jogos novos).
+
+**C. Fecho de cada atualização:** reescrever "Verificação e pendentes" (data, última jornada em cada fonte, o que ficou desatualizado) e dizer ao utilizador o que está só no disco e o que já foi publicado.
+
+**Backtest (jornadas 3-N):** precisa dos dados do Sofascore como estavam **antes** de cada jornada; o `sync.json` só guarda o estado atual. Sem esses instantâneos, repetir só quando houver dados reconstruídos e dizê-lo em vez de o dar por feito.
 
 ## Fluxo semanal (o que fazer quando o utilizador pede a equipa da jornada)
 
-1. **Pontuações**: se houver um PDF novo em `C:\Users\fcorreia\Downloads\Gmail - Liga Record - Pontuações*.pdf`, correr
-   `python scripts/parse_pontuacoes.py data/pontuacoes.json <todos os PDFs>` (usar `python` sem `-I`; o Python da Microsoft Store não vê a pasta Temp).
-2. **Dados Sofascore**: no browser integrado, abrir https://www.sofascore.com/ e correr o coletor (com `window.__LR_NO_DOWNLOAD = true` fica em `window.__ligaRecordData`), ou pedir ao utilizador para o correr no Chrome dele. Não chamar a API do Sofascore por curl/Python (bloqueado).
-3. **Varrimento completo antes de recomendar** (pedido explícito do utilizador): todas as equipas, todos os jogadores, últimos 3-5 jogos (minutos, nota, golos, assistências), xG/xGA, odds, lesionados/castigados (Sofascore `missingPlayers` + notícias Record/A Bola/O Jogo).
-4. **Recomendar**: 1 transferência (dentro do saldo), onze e tática, capitão, 4 suplentes por ordem, treinador. Indicar sempre a hora de fecho.
-5. **Recalibrar** a nota Record com cada PDF novo e atualizar esta secção se os coeficientes mudarem muito.
+1. Fazer A e B acima se houver dados novos ou se a última jornada não estiver carregada.
+2. **Varrimento completo antes de recomendar** (pedido explícito do utilizador): todas as equipas, todos os jogadores, últimos 3-5 jogos (minutos, nota, golos, assistências), xG/xGA, odds, lesionados/castigados (Sofascore `missingPlayers` + notícias Record/A Bola/O Jogo).
+3. **Recomendar**: 1 transferência (dentro do saldo), onze e tática, capitão, 4 suplentes por ordem, treinador. Indicar sempre a hora de fecho.
 
 ## Preferências do utilizador
 
@@ -123,11 +142,12 @@ data/pontuacoes.json           pontuações oficiais por ronda (todos os jogador
 
 O plantel, os preços, o saldo, o onze, os jokers e o histórico das duas equipas ("MAN. CITY DA TEMU" na Liga Record e na Champions) vivem em `data/sync.json` (`squad`, `prices`, `saldo`, `lineup`, `history`; Champions em `ucl`). Ler daí e confirmar com o screenshot mais recente — não copiar o estado para este ficheiro, desatualiza-se todas as semanas.
 
-## Verificação de 27/11/2026 e pendentes
+## Verificação de 23/12/2026 e pendentes
 
-- Código: sintaxe de todos os `.js` OK; `model.js` e `ucl-model.js` correm sobre o `data/sync.json` de 26/11 (calibração 2111 exibições, 99,8% das regras certas, R² 0,51; onze, transferências e treinador calculados). Não há testes automáticos — o teste é o backtest descrito acima.
-- **Pontuações oficiais só até à jornada 9** (`data/pontuacoes.json`): faltam os PDFs das jornadas 10 e 11 (ronda 5 e 6). Sem eles a calibração da nota Record, o desvio LR das equipas e os pontos reais do Histórico ficam parados — pedir os PDFs ao utilizador e correr o parser.
-- Repetir o backtest (jornadas 3-N) quando houver PDFs novos e rever `TEAM_LR_WEIGHT`/`LR_FORM_WEIGHT`.
+- **Pontuações:** `data/pontuacoes.json` com as jornadas 2-15. A 15 (ronda 10) é **provisória**, transcrita da imagem do jornal (534 jogadores + 18 treinadores, nomes e contagens iguais à jornada 14); substituir pelo PDF quando chegar o email. Até 23/12 o JSON do git estava parado na jornada 9 (a app tinha até à 13 no `sync.json`, lida no browser).
+- **Sofascore:** `sync.json` de 11/12, jogos até à jornada 13 → as jornadas 14 e 15 ainda não entram na calibração da nota. Correr o coletor antes da próxima análise.
+- **Calibração (`node scripts/calibrar.js`, 23/12):** 3196 exibições, 99,8% das regras certas, R² 0,49. Nota `1,79 + 0,92·(60'+) + 0,54·(30-59') + 0,38·(Sofascore − 6,8) + 0,51·golo + 0,40·assist + 0,13·vitória − 0,23·derrota + 0,34·GR` (estável face à das jornadas 2-9). Desvio LR: Benfica +1,5 · Porto +1,4 · Sporting +0,9 · Braga +0,5 · Santa Clara +0,3 · Arouca +0,3 … Rio Ave −0,9 · Estoril −0,9 · Marítimo −1,1.
+- Backtest por repetir (jornadas 10-15): faltam os dados do Sofascore de antes de cada jornada (ver "Backtest" acima).
 - Rever se as correções da IA (`altIA` vs `alt` no Histórico) ajudam, como combinado, quando houver várias jornadas com análise.
 
 ## Regras do dono (valem para qualquer pessoa ou PC)

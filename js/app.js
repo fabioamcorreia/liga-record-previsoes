@@ -104,7 +104,7 @@
     if (S.lr && S.lr.jds?.length) {
       const last = S.lr.jds.reduce((a, b) => (b.j > a.j ? b : a));
       $('#dotLR').className = 'dot ' + (S.data && last.j < S.data.meta.nextRound - 1 ? 'old' : 'ok');
-      $('#subLR').textContent = `até à jornada ${last.j}` + (last.r ? ` (ronda ${last.r})` : '');
+      $('#subLR').textContent = `até à jornada ${last.j}` + (last.r ? ` (ronda ${last.r}${last.prov ? ', provisória' : ''})` : '');
     }
     tickDeadline();
   }
@@ -801,17 +801,47 @@
     await setLR(data, origem + (bad.length ? ` · ${bad.length} PDF(s) ignorados: ${bad.map(b => esc(b.name)).join(', ')}` : ''));
   }
   const isScorePdf = name => /\.pdf$/i.test(name) && /pontua/i.test(name);
+  // As jornadas dos PDFs substituem as do ficheiro; as que só existem no ficheiro (ex.: provisórias, de uma imagem) ficam
+  const mergeLR = (base, fresh) => { const have = new Set(fresh.jds.map(x => x.j)), keep = a => (a || []).filter(x => !have.has(x.j));
+    return { players: [...keep(base?.players), ...fresh.players], coaches: [...keep(base?.coaches), ...fresh.coaches], jds: [...keep(base?.jds), ...fresh.jds].sort((a, b) => a.j - b.j) }; };
+  const readJson = async (dir, path) => { const parts = path.split('/'); let h = dir;
+    for (const p of parts.slice(0, -1)) h = await h.getDirectoryHandle(p);
+    return JSON.parse(await (await (await h.getFileHandle(parts.at(-1))).getFile()).text()); };
+  // Botão Pontuações: PDFs de pdfs/ → data/pontuacoes.json (o ficheiro que a app lê)
   $('#btnPdfs').onclick = async () => {
     if (!window.showDirectoryPicker) { $('#fPdfs').click(); return; } // browsers sem acesso a pastas: escolher os ficheiros
     try {
-      let dir = await idb.get('pdfDir');
-      if (dir && (await dir.queryPermission({ mode: 'read' })) !== 'granted' && (await dir.requestPermission({ mode: 'read' })) !== 'granted') dir = null;
-      if (!dir) { dir = await window.showDirectoryPicker({ id: 'liga-record-pdfs', mode: 'read' }); await idb.set('pdfDir', dir); }
+      const dir = await projectDir(t => notice(t)); if (!dir) return;
       const files = [];
-      for await (const [name, h] of dir.entries()) if (h.kind === 'file' && isScorePdf(name)) files.push({ name, bytes: new Uint8Array(await (await h.getFile()).arrayBuffer()) });
-      await importPdfs(files, 'pasta ' + dir.name);
+      try { for await (const [name, h] of (await dir.getDirectoryHandle('pdfs')).entries()) if (h.kind === 'file' && isScorePdf(name)) files.push({ name, bytes: new Uint8Array(await (await h.getFile()).arrayBuffer()) }); }
+      catch (e) { if (e.name !== 'NotFoundError') throw e; }
+      let base = null;
+      try { base = await readJson(dir, 'data/pontuacoes.json'); }
+      catch (e) { if (e.name !== 'NotFoundError') throw new Error('não consegui ler data/pontuacoes.json (não o alterei): ' + e.message); }
+      let lr = base, bad = [];
+      if (files.length) {
+        notice(`A ler ${files.length} PDF(s)…`);
+        const { data, report } = await LRPdf.parseFiles(await pdfjs(), files);
+        bad = report.filter(r => !r.ok);
+        if (data.players.length) lr = mergeLR(base, data);
+      }
+      if (!lr?.players?.length) { notice('Não encontrei pontuações: põe os PDFs "Liga Record - Pontuações" na pasta <b>pdfs/</b> do projeto.', 'err'); return; }
+      const w = await (await (await dir.getDirectoryHandle('data', { create: true })).getFileHandle('pontuacoes.json', { create: true })).createWritable();
+      await w.write(JSON.stringify(lr)); await w.close();
+      await setLR(lr, `data/pontuacoes.json · ${files.length} PDF(s)` + (bad.length ? ` · ${bad.length} ignorados: ${bad.map(b => esc(b.name)).join(', ')}` : ''));
     } catch (err) { if (err.name !== 'AbortError') notice('❌ ' + esc(err.message), 'err'); }
   };
+  // Ao abrir no PC: as pontuações vêm de data/pontuacoes.json (sem pedir autorização; se não der, ficam as guardadas)
+  async function loadLRFile() {
+    if (onWeb || window.__LR_PRELOAD?.lr) return;
+    try {
+      const dir = await idb.get('projDir');
+      if (dir && (await orTimeout(dir.queryPermission({ mode: 'read' }), 3000)) === 'granted') { S.lr = await readJson(dir, 'data/pontuacoes.json'); }
+      else if (/^https?:$/.test(location.protocol)) { const r = await fetch('data/pontuacoes.json', { cache: 'no-store' }); if (!r.ok) return; S.lr = await r.json(); }
+      else return;
+      await idb.set('lr', S.lr);
+    } catch (e) { console.warn('[Pontuações] fico com as guardadas:', e); }
+  }
   $('#fPdfs').onchange = async e => {
     const files = await Promise.all([...e.target.files].filter(f => isScorePdf(f.name)).map(async f => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })));
     await importPdfs(files, 'ficheiros escolhidos'); e.target.value = '';
@@ -821,6 +851,23 @@
   // PC: "Publicar" grava data/sync.json na pasta do projeto; depois publicar.bat envia para o GitHub Pages.
   // Telemóvel (site): ao abrir, vai buscar data/sync.json e aplica-o se for mais recente do que o que tem.
   const onWeb = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  // Às vezes (visto a 24-nov, app aberta como ficheiro) o pedido de autorização do Chrome fica pendurado sem mostrar nada
+  const orTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('sem resposta do Chrome'), { name: 'Timeout' })), ms))]);
+  // Pasta do projeto (leitura e escrita), pedida uma vez e partilhada pelo Publicar e pelas Pontuações
+  async function projectDir(step) {
+    let dir = await idb.get('projDir');
+    if (dir) {
+      step('A pedir autorização para escrever na pasta do projeto…');
+      if ((await orTimeout(dir.queryPermission({ mode: 'readwrite' }), 3000)) !== 'granted' && (await orTimeout(dir.requestPermission({ mode: 'readwrite' }), 8000)) !== 'granted') dir = null;
+    }
+    if (!dir) {
+      notice('Escolhe a pasta do projeto <b>liga-record-previsoes</b> (a que tem o index.html).');
+      dir = await window.showDirectoryPicker({ id: 'liga-record-projeto', mode: 'readwrite' });
+      try { await dir.getFileHandle('index.html'); } catch (e) { notice('❌ Essa pasta não tem o index.html. Escolhe a pasta do projeto.', 'err'); return null; }
+      await idb.set('projDir', dir);
+    }
+    return dir;
+  }
   const bundle = () => ({ v: 1, created: new Date().toISOString(), data: S.data, lr: S.lr, squad: S.squad, prices: S.prices, saldo: S.saldo,
     posOverride: S.posOverride, availOverride: S.availOverride, lineup: S.lineup, history: S.history, ucl: UCLApp.bundle() });
   function renderSync() {
@@ -838,20 +885,7 @@
     try { b = bundle(); json = JSON.stringify(b); } catch (err) { console.error('[Publicar]', err); notice('❌ Não consegui juntar os dados: ' + esc(err.message), 'err'); return; }
     try {
       if (!window.showDirectoryPicker) throw new Error('nofs');
-      // Às vezes (visto a 24-nov, app aberta como ficheiro) o pedido de autorização do Chrome fica pendurado sem mostrar nada:
-      // dá-lhe uns segundos e, se não responder, descarrega o ficheiro (o publicar.bat vai buscá-lo às Transferências)
-      const orTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('sem resposta do Chrome'), { name: 'Timeout' })), ms))]);
-      let dir = await idb.get('projDir');
-      if (dir) {
-        step('A pedir autorização para escrever na pasta do projeto…');
-        if ((await orTimeout(dir.queryPermission({ mode: 'readwrite' }), 3000)) !== 'granted' && (await orTimeout(dir.requestPermission({ mode: 'readwrite' }), 8000)) !== 'granted') dir = null;
-      }
-      if (!dir) {
-        notice('Escolhe a pasta do projeto <b>liga-record-previsoes</b> (a que tem o index.html).');
-        dir = await window.showDirectoryPicker({ id: 'liga-record-projeto', mode: 'readwrite' });
-        try { await dir.getFileHandle('index.html'); } catch (e) { notice('❌ Essa pasta não tem o index.html. Escolhe a pasta do projeto.', 'err'); return; }
-        await idb.set('projDir', dir);
-      }
+      const dir = await projectDir(step); if (!dir) return;
       const dataDir = await dir.getDirectoryHandle('data', { create: true });
       const w = await (await dataDir.getFileHandle('sync.json', { create: true })).createWritable();
       await w.write(json); await w.close();
@@ -896,6 +930,7 @@
     S.lr = window.__LR_PRELOAD?.lr || await idb.get('lr');
     await UCLApp.init();
     await loadSync(); // no site (telemóvel): dados mais recentes publicados a partir do PC
+    await loadLRFile(); // no PC o ficheiro ganha ao sync.json
     renderSync();
     applyMode();
     if (S.data || S.mode === 'ucl') recompute(); else renderAll();
