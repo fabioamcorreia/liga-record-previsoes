@@ -4,11 +4,11 @@ window.ANALISE = {
     round: 16, label: '16 (ronda 11)', created: '2026-12-27T09:00:00Z',
     summary: 'Fecha hoje, domingo 27 dez, às 15:15 (Santa Clara–Estrela às 15:30); a jornada só acaba a 3 jan (Vitória–Rio Ave). O Porto–Nacional (Porto a 1,08) é o jogo mais desequilibrado e tens lá Diogo Costa, Bednarek, Zaidu e Gabri Veiga: o treinador é o do Porto. O Benfica–Sporting (1,61) é um dérbi, com Pavlidis, Prestianni e Echeverri. Samu (castigado), Lagerbielke (lesionado até ~10 jan), van Breemen (até ~20 jan) e Guzzo estão parados. Férias: não usar (esperado ≈61 contra ≈47 de metade do vencedor).',
     recommendation: [
-      'Transferência: Lagerbielke (1,15, lesionado) → Tony Strata (Vitória, 0,60, em casa com o Rio Ave). +0,6 pts nesta jornada (entra no onze em vez do Spencer) e o saldo passa de 0,55 para 1,10. O Borevković (0,65) dá +0,8, mas liberta menos 0,05 para o Dahl.',
+      'Transferência: Feita: Lagerbielke (1,15, lesionado) → Tony Strata (Vitória, 0,60, em casa com o Rio Ave). +0,6 pts nesta jornada (entra no onze em vez do Spencer) e o saldo passa de 0,55 para 1,10. O Borevković (0,65) dá +0,8, mas liberta menos 0,05 para o Dahl.',
       'Onze 3-4-3 (55,0 com o capitão, ≈61 com o treinador): Diogo Costa · Bednarek, Zaidu, Strata · Gabri Veiga, Echeverri, Messeguem, Gil Martins · Pavlidis ©, Prestianni, Barbero.',
       'Banco, por esta ordem: Kahraman, Fukui, Spencer, Flávio Gonçalves.',
       'Capitão: Pavlidis (6,6; a seguir Gabri Veiga com 5,9). Treinador: Porto (5,9; Benfica 5,1).',
-      'Plano Dahl (2,75) sem vender ninguém do Porto nem do Benfica: J16 Lagerbielke → Strata (saldo 1,10) · J17 Samu (1,05) → Selvi Clúa (0,55) (saldo 1,60) · J18 Fukui (0,90) → um MED de 0,50-0,55 (saldo ≈1,95) · J19 Fontán (0,95) → Dahl (2,90 disponíveis). Todas as trocas intermédias ganham ou empatam em pontos; o risco é o Dahl passar de 2,90 até lá.',
+      'Plano Dahl (2,75): de quem é do Porto e do Benfica só sai o Zaidu. J16 Lagerbielke → Strata (feito, saldo 1,10) · J17 Samu (1,05) → Selvi Clúa (Casa Pia, 0,55), saldo 1,60 · J18 Zaidu (1,30) → Dahl: 2,90 disponíveis, margem 0,15. Se o Dahl subir acima de 2,90 (6+ pts em duas jornadas), faz-se antes Fukui (0,90) → um MED de 0,50 e o Dahl entra na J19.',
       'Férias (metade do vencedor nas rondas 1-10: 39 a 61, média 47; tu passaste-a em 8 de 10): guardar para as rondas com esperado ≤47 (núcleo Porto/Benfica fora com adversários fortes ou 3+ titulares fora). Usáveis até à ronda 26.'
     ],
     risks: [
