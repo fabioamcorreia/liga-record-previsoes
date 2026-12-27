@@ -22,7 +22,10 @@
   ];
   const SEED_SALDO = 2.5;
   // Posições confirmadas na Liga Record que o Sofascore/inferência podem trocar
-  const SEED_POS = { 'Gianluca Prestianni': 'F', 'Flávio Gonçalves': 'F', 'Miguel Nogueira': 'M', 'João Guilherme': 'F', 'Óscar Aranda': 'F' };
+  const SEED_POS = { 'Gianluca Prestianni': 'F', 'Flávio Gonçalves': 'F', 'Miguel Nogueira': 'M', 'João Guilherme': 'F', 'Óscar Aranda': 'F',
+    'Andreas Schjelderup': 'F', 'Min-kyu Song': 'F', 'Ianis Stoica': 'F', 'Murilo': 'F', 'Luís Guilherme': 'F', 'Geny Catamo': 'F', 'Rafa Silva': 'F',
+    'Alfonso Trezza': 'F', 'João Vasconcelos': 'F', 'Mohamed Salah El Boukammiri': 'F', 'André Vidigal': 'F', 'Diogo Bezerra': 'F', 'Markus Jensen': 'F',
+    'Sebastian Clemmensen': 'F', 'Gil Dias': 'F', 'Rafik Guitane': 'F', 'Stavros Gavriel': 'F', 'Martín Tejón': 'F', 'Nils Mortimer': 'M', 'Matheus França': 'M' };
   const SEED_PRICES = [['Gianluca Prestianni', 'Benfica', 3.3], ['Alberto Costa', 'Porto', 3.0]];
 
   // ---------- armazenamento ----------

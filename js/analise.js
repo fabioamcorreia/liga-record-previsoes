@@ -1,33 +1,31 @@
 /* Gerado pela análise da IA em cada jornada (ver CLAUDE.md, "Análise da jornada"). round = jornada da Liga (lr) ou da Champions (ucl). */
 window.ANALISE = {
   lr: {
-    round: 15, label: '15 (ronda 10)', created: '2026-12-18T10:35:58Z',
-    summary: 'Fecha sábado, 19 dez, às 17:45 (Alverca–Gil Vicente às 18:00). O Rio Ave–Benfica (Benfica a 1,14) é o jogo mais desequilibrado: Pavlidis, Prestianni e o treinador do Benfica são a base. Sporting–Estoril (1,21) vem a seguir. O Porto vai a Famalicão (1,47), menos favorável do que na jornada passada. Contas feitas com as odds e os resultados da J14, mas os minutos e o xG são de 11 dez: atualiza o Sofascore na app antes do fecho.',
+    round: 16, label: '16 (ronda 11)', created: '2026-12-27T09:00:00Z',
+    summary: 'Fecha hoje, domingo 27 dez, às 15:15 (Santa Clara–Estrela às 15:30); a jornada só acaba a 3 jan (Vitória–Rio Ave). O Porto–Nacional (Porto a 1,08) é o jogo mais desequilibrado e tens lá Diogo Costa, Bednarek, Zaidu e Gabri Veiga: o treinador é o do Porto. O Benfica–Sporting (1,61) é um dérbi, com Pavlidis, Prestianni e Echeverri. Samu (castigado), Lagerbielke (lesionado até ~10 jan), van Breemen (até ~20 jan) e Guzzo estão parados. Férias: não usar (esperado ≈61 contra ≈47 de metade do vencedor).',
     recommendation: [
-      'Transferência: Bednarek (4,85 M€) → Samuel Dahl (Benfica, 2,65 M€). Ganha só 0,4 pts nesta jornada, mas deixa cerca de 2,4 M€ de saldo para reforçar o meio-campo na próxima. O Bah dá mais 0,1, mas esteve em dúvida antes do Braga por um problema na anca. Preços de 11 dez: confirma-os. Se preferires guardar o Bednarek, perdes pouco.',
-      'Onze 3-4-3 com a troca (56,3 pts esperados com o capitão): Diogo Costa · Dahl, Fontán, Javi Sánchez · Gabri Veiga, Altimira, Fukui, Samu · Pavlidis ©, Prestianni, Barbero. O 4-3-3 com o Zaidu em vez do Samu dá o mesmo (56,4). Sem a troca joga o Bednarek: 55,9.',
-      'Banco, por esta ordem: Zaidu, Gil Martins, Messeguem, Flávio Gonçalves.',
-      'Capitão: Pavlidis (7,1; a seguir Gabri Veiga com 5,6). Marcou 2 ao Tondela na quinta, a sair do banco. Treinador: Benfica (5,9), quase igual ao Sporting (5,8).'
+      'Transferência: Lagerbielke (1,15, lesionado) → Tony Strata (Vitória, 0,60, em casa com o Rio Ave). +0,6 pts nesta jornada (entra no onze em vez do Spencer) e o saldo passa de 0,55 para 1,10. O Borevković (0,65) dá +0,8, mas liberta menos 0,05 para o Dahl.',
+      'Onze 3-4-3 (55,0 com o capitão, ≈61 com o treinador): Diogo Costa · Bednarek, Zaidu, Strata · Gabri Veiga, Echeverri, Messeguem, Gil Martins · Pavlidis ©, Prestianni, Barbero.',
+      'Banco, por esta ordem: Kahraman, Fukui, Spencer, Flávio Gonçalves.',
+      'Capitão: Pavlidis (6,6; a seguir Gabri Veiga com 5,9). Treinador: Porto (5,9; Benfica 5,1).',
+      'Plano Dahl (2,75) sem vender ninguém do Porto nem do Benfica: J16 Lagerbielke → Strata (saldo 1,10) · J17 Samu (1,05) → Selvi Clúa (0,55) (saldo 1,60) · J18 Fukui (0,90) → um MED de 0,50-0,55 (saldo ≈1,95) · J19 Fontán (0,95) → Dahl (2,90 disponíveis). Todas as trocas intermédias ganham ou empatam em pontos; o risco é o Dahl passar de 2,90 até lá.',
+      'Férias (metade do vencedor nas rondas 1-10: 39 a 61, média 47; tu passaste-a em 8 de 10): guardar para as rondas com esperado ≤47 (núcleo Porto/Benfica fora com adversários fortes ou 3+ titulares fora). Usáveis até à ronda 26.'
     ],
     risks: [
-      'O fecho é no sábado e Benfica e Porto só jogam na segunda, Sporting e Braga na terça: não se sabem os onzes deles.',
-      'Zaidu não aparece no onze nem no banco do Porto em Leiria (17 dez) e não encontrei explicação. Sem fonte não há correção, mas por isso fica no banco.',
-      'Lagerbielke lesionou-se contra o Arouca, não jogou na Luz e a recuperação é incerta: fica fora do onze e do banco.',
-      'Fontán, Javi Sánchez, Kahraman e Messeguem tinham 4 amarelos antes da J14. Não encontrei nenhum amarelado no Académico–Arouca, mas não vi a lista completa de cartões: confirma antes do fecho.',
-      'Três jogadores do Benfica mais o treinador: se o Benfica falhar em Vila do Conde, a ronda ressente-se.'
+      'Bednarek está a um amarelo do castigo: se for amarelado com o Nacional, falha a J17.',
+      'Fecho no domingo e o Benfica–Sporting é na terça: no Sporting, o Luis Suárez arrisca castigo (4.º amarelo) e o treinador está a testar 3 centrais. Não mexe no teu onze, mas pesa no resultado do dérbi.',
+      'Três jogadores do Benfica no dérbi (Pavlidis ©, Prestianni, Echeverri): se o Benfica falhar, a ronda ressente-se. O treinador do Porto compensa parte.',
+      'Strata e Samu são do Vitória, que só joga a 3 jan: os pontos chegam no fim da jornada.',
+      'Preços das capturas de 27 dez (V.A.); para o teu plantel conta o menor entre a compra e o V.A.'
     ],
-    adjust: [
-      { id: 965263, name: 'Gustaf Lagerbielke', team: 'Braga', pPlay: 0.3, reason: 'Lesionado contra o Arouca; recuperação incerta e fora do onze provável de 17 dez. Valor intermédio.', source: 'zerozero, antevisão Braga–Egnatia, 17 dez', url: 'https://www.zerozero.pt/noticias/sc-braga-x-egnatia-antevisao-ausencias-e-onzes-provaveis/1288976' },
-      { id: 929193, name: 'Maximiliano Araújo', team: 'Sporting', pPlay: 0, reason: 'Castigado: quinto amarelo em Barcelos.', source: 'Dia de Jogo, Sporting–Estoril, 17 dez', url: 'https://diadejogo.pt/prognosticos/prognostico-sporting-cp-estoril-2026-12-17' }
-    ],
+    adjust: [],
     sources: [
-      { source: 'Jogos e horários da 15.ª jornada (CA Notícias, 18 dez)', url: 'https://canoticias.pt/15-a-jornada-da-liga-portugal-betclic-jogos-horas-tv-arbitros-e-classificacao/' },
-      { source: 'Odds Rio Ave–Benfica (Dia de Jogo, 18 dez)', url: 'https://diadejogo.pt/prognosticos/prognostico-rio-ave-benfica-2026-12-18' },
-      { source: 'Odds Famalicão–Porto (Dia de Jogo, 18 dez)', url: 'https://diadejogo.pt/prognosticos/prognostico-famalicao-fc-porto-2026-12-18' },
-      { source: 'Arouca–Casa Pia: impedimentos (zerozero)', url: 'https://www.zerozero.pt/jogo/2026-12-19-fc-arouca-casa-pia-ac/12278341' },
-      { source: 'Leiria–Porto: onze e banco (Observador, 17 dez)', url: 'https://observador.pt/liveblogs/uniao-de-leiria-fc-porto-souza-nehuen-perez-e-hwang-in-beom-no-onze-inicial-dos-dragoes/' },
-      { source: 'Pavlidis entra e bisa ao Tondela (O Jogo, 17 dez)', url: 'https://www.ojogo.pt/futebol/artigo/benfica-tondela-pavlidis-entra-e-demora-15-minutos-a-bisar-veja-o-golo/18160197' },
-      { source: 'Bah titular contra o Braga depois da dúvida (Dia de Jogo, 14 dez)', url: 'https://diadejogo.pt/noticias/benfica-braga-banjaqui-entra-por-bah-na-luz-2026-12-14' }
+      { source: 'Jogos e horas da 16.ª jornada (SAPO, 25 dez)', url: 'https://sapo.pt/artigo/16-jornada-da-liga-portugal-horas-derbi-na-luz-e-contas-da-tabela-6b2e422a4ecad1b7e56869fe' },
+      { source: 'FC Porto–Nacional: onze provável e ausências (Flashscore)', url: 'https://www.flashscore.pt/noticias/futebol-liga-portugal-betclic-fc-porto-nacional-onde-ver-antevisao-onzes-provaveis-e-odds/xx2TWoK6/' },
+      { source: 'Benfica–Sporting: odds e Suárez (Dia de Jogo, 24 dez)', url: 'https://diadejogo.pt/prognosticos/prognostico-benfica-sporting-cp-2026-12-24' },
+      { source: 'Sporting testa três centrais para o dérbi (Dia de Jogo, 27 dez)', url: 'https://diadejogo.pt/noticias/fonseca-testa-tres-centrais-para-o-derbi-na-luz-2026-12-27' },
+      { source: 'Estoril–Alverca: Ferro e Davy Gui castigados (Dia de Jogo, 25 dez)', url: 'https://diadejogo.pt/prognosticos/prognostico-estoril-alverca-2026-12-25' },
+      { source: 'Marítimo–Braga: Guzzo em dúvida (Dia de Jogo, 23 dez)', url: 'https://diadejogo.pt/prognosticos/prognostico-maritimo-sc-braga-2026-12-23' }
     ]
   },
   ucl: {
