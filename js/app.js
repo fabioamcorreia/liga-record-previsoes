@@ -904,10 +904,13 @@
     notice(`✅ Dados gravados em <code>data/sync.json</code> (${(json.length / 1e6).toFixed(1).replace('.', ',')} MB). Agora faz duplo clique em <b>publicar.bat</b> na pasta do projeto — em 1-2 minutos o telemóvel fica atualizado.`, 'ok');
   };
   async function loadSync() {
-    if (!/^https?:$/.test(location.protocol)) return false;
     try {
-      const r = await fetch('data/sync.json', { cache: 'no-store' }); if (!r.ok) return false;
-      const b = await r.json(); const mine = ls.get('syncStamp', null);
+      let b = null;
+      const dir = onWeb ? null : await idb.get('projDir');
+      if (dir && (await orTimeout(dir.queryPermission({ mode: 'read' }), 3000)) === 'granted') b = await readJson(dir, 'data/sync.json');
+      else if (/^https?:$/.test(location.protocol)) { const r = await fetch('data/sync.json', { cache: 'no-store' }); if (!r.ok) return false; b = await r.json(); }
+      else return false;
+      const mine = ls.get('syncStamp', null);
       if (!b.created || (mine && new Date(b.created) <= new Date(mine))) return false;
       // só substitui o plantel/preços se o PC os enviou (um ficheiro só com dados não apaga o plantel do telemóvel)
       Object.assign(S, { data: b.data || S.data, lr: b.lr || S.lr });
@@ -932,7 +935,7 @@
     S.data = window.__LR_PRELOAD?.data || await idb.get('data');
     S.lr = window.__LR_PRELOAD?.lr || await idb.get('lr');
     await UCLApp.init();
-    await loadSync(); // no site (telemóvel): dados mais recentes publicados a partir do PC
+    await loadSync(); // site e PC (pasta do projeto): aplica o data/sync.json se for mais recente do que o último aplicado
     await loadLRFile(); // no PC o ficheiro ganha ao sync.json
     renderSync();
     applyMode();
