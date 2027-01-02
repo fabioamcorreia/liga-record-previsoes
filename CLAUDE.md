@@ -12,7 +12,7 @@ Projeto para gerir a equipa do utilizador na **Liga Record 2026/27** (fantasy do
 - **Fecho**: 15 min antes do 1.º jogo da jornada.
 - **Férias**: 3 vezes na época (não nas últimas 3), metade dos pontos do vencedor da ronda.
 - **Rondas**: ronda 1 = 6.ª jornada da Liga (`ROUND_OFFSET = 5`); 29 rondas. Inverno: rondas 1-12; verão: 13-29.
-- **Valorização**: 4-5 pts +50 mil €; 6-9 +100 mil; 10+ +150 mil; 0 pts −50 mil; negativo −100 mil. Se desvaloriza, o utilizador recebe a diferença no saldo; se valoriza, mantém o preço de compra.
+- **Valorização**: 4-5 pts +50 mil €; 6-9 +100 mil; 10+ +150 mil; 0 pts −50 mil; negativo −100 mil. Se desvaloriza, o utilizador recebe a diferença no saldo; se valoriza, mantém o preço de compra. A venda é sempre pelo V.I. (não pelo V.A.).
 
 ### Pontuação dos jogadores
 | Evento | GR | DEF | MED | AV |
