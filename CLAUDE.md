@@ -10,7 +10,10 @@ Projeto para gerir a equipa do utilizador na **Liga Record 2026/27** (fantasy do
 - **Treinador**: 1 por ronda, sem custo. Sem onze + 4 suplentes + treinador → 0 pontos.
 - **Transferências**: 1 por jornada (mesma posição, dentro do orçamento). Fevereiro: até 6 trocas. Extra: +2 se um jogador muda de posição, +1 se muda de liga.
 - **Fecho**: 15 min antes do 1.º jogo da jornada.
-- **Férias**: 3 vezes na época (não nas últimas 3), metade dos pontos do vencedor da ronda.
+- **Férias**: 3 vezes na época (não nas últimas 3, ou seja, até à ronda 26), metade dos pontos do vencedor da ronda, arredondada para cima.
+  - **Por usar: 3** (2/1/2027, ronda 12 jogada sem férias). Atualizar quando o Fábio usar uma.
+  - Vencedores das rondas 1-10: 78, 91, 88, 85, 98, 89, 95, 105, 122, 85 (metade ≈ 47 em média).
+  - Critério: usar quando o esperado (onze + treinador) ficar abaixo de ~45 ou de metade do vencedor previsto; se chegar à ronda ~22 com férias por usar, gastá-las nas rondas mais fracas que faltarem. Dizer o esperado contra as férias em cada análise.
 - **Rondas**: ronda 1 = 6.ª jornada da Liga (`ROUND_OFFSET = 5`); 29 rondas. Inverno: rondas 1-12; verão: 13-29.
 - **Valorização**: 4-5 pts +50 mil €; 6-9 +100 mil; 10+ +150 mil; 0 pts −50 mil; negativo −100 mil. Se desvaloriza, o utilizador recebe a diferença no saldo; se valoriza, mantém o preço de compra. A venda é sempre pelo V.I. (não pelo V.A.).
 
