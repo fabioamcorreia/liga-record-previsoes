@@ -144,7 +144,7 @@ O plantel, os preços, o saldo, o onze, os jokers e o histórico das duas equipa
 
 ## Verificação de 23/12/2026 e pendentes
 
-- **Pontuações:** `data/pontuacoes.json` com as jornadas 2-15. A 15 (ronda 10) é **provisória**, transcrita da imagem do jornal (534 jogadores + 18 treinadores, nomes e contagens iguais à jornada 14); substituir pelo PDF quando chegar o email. Até 23/12 o JSON do git estava parado na jornada 9 (a app tinha até à 13 no `sync.json`, lida no browser).
+- **Pontuações:** `data/pontuacoes.json` com as jornadas 2-15. A 15 (ronda 10) foi transcrita da imagem do jornal (534 jogadores + 18 treinadores); o email nunca chegou e o Fábio confirmou os valores (2/1/2027), já não é provisória. Até 23/12 o JSON do git estava parado na jornada 9 (a app tinha até à 13 no `sync.json`, lida no browser).
 - **Sofascore:** `sync.json` de 11/12, jogos até à jornada 13 → as jornadas 14 e 15 ainda não entram na calibração da nota. Correr o coletor antes da próxima análise.
 - **Calibração (`node scripts/calibrar.js`, 23/12):** 3196 exibições, 99,8% das regras certas, R² 0,49. Nota `1,79 + 0,92·(60'+) + 0,54·(30-59') + 0,38·(Sofascore − 6,8) + 0,51·golo + 0,40·assist + 0,13·vitória − 0,23·derrota + 0,34·GR` (estável face à das jornadas 2-9). Desvio LR: Benfica +1,5 · Porto +1,4 · Sporting +0,9 · Braga +0,5 · Santa Clara +0,3 · Arouca +0,3 … Rio Ave −0,9 · Estoril −0,9 · Marítimo −1,1.
 - Backtest por repetir (jornadas 10-15): faltam os dados do Sofascore de antes de cada jornada (ver "Backtest" acima).

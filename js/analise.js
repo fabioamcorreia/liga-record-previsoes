@@ -1,31 +1,29 @@
 /* Gerado pela análise da IA em cada jornada (ver CLAUDE.md, "Análise da jornada"). round = jornada da Liga (lr) ou da Champions (ucl). */
 window.ANALISE = {
   lr: {
-    round: 16, label: '16 (ronda 11)', created: '2026-12-27T09:00:00Z',
-    summary: 'Fecha hoje, domingo 27 dez, às 15:15 (Santa Clara–Estrela às 15:30); a jornada só acaba a 3 jan (Vitória–Rio Ave). O Porto–Nacional (Porto a 1,08) é o jogo mais desequilibrado e tens lá Diogo Costa, Bednarek, Zaidu e Gabri Veiga: o treinador é o do Porto. O Benfica–Sporting (1,61) é um dérbi, com Pavlidis, Prestianni e Echeverri. Samu (castigado), Lagerbielke (lesionado até ~10 jan), van Breemen (até ~20 jan) e Guzzo estão parados. Férias: não usar (esperado ≈61 contra ≈47 de metade do vencedor).',
+    round: 17, label: '17 (ronda 12)', created: '2027-01-02T10:50:00Z',
+    summary: 'Fecha hoje, sábado 2 jan, às 20:15 (Sporting–Santa Clara antecipado para as 20:30), antes de acabar a J16: faltam Moreirense–Académico e Vitória–Rio Ave no domingo 3 jan. A meia-final da Taça da Liga Benfica–Porto é a 5 jan e o vencedor joga a final a 9 jan, pelo que o seu jogo da J17 é adiado (Braga–Porto sai de 10 jan; Arouca–Benfica a 10 jan, um dia depois da final, quase de certeza também). Um dos dois fica a 0, mais ou menos 50/50, e não se sabe qual no fecho. Onze para os dois cenários: 45,3 de média (44,1 sem o Porto, 46,5 sem o Benfica) contra 41,8 do onze da J16. Férias: não.',
     recommendation: [
-      'Transferência: Feita: Lagerbielke (1,15, lesionado) → Tony Strata (Vitória, 0,60, em casa com o Rio Ave). +0,6 pts nesta jornada (entra no onze em vez do Spencer) e o saldo passa de 0,55 para 1,10. O Borevković (0,65) dá +0,8, mas liberta menos 0,05 para o Dahl.',
-      'Onze 3-4-3 (55,0 com o capitão, ≈61 com o treinador): Diogo Costa · Bednarek, Zaidu, Strata · Gabri Veiga, Echeverri, Messeguem, Gil Martins · Pavlidis ©, Prestianni, Barbero.',
-      'Banco, por esta ordem: Kahraman, Fukui, Spencer, Flávio Gonçalves.',
-      'Capitão: Pavlidis (6,6; a seguir Gabri Veiga com 5,9). Treinador: Porto (5,9; Benfica 5,1).',
-      'Plano Dahl (2,75): de quem é do Porto e do Benfica só sai o Zaidu. J16 Lagerbielke → Strata (feito, saldo 1,10) · J17 Samu (1,05) → Selvi Clúa (Casa Pia, 0,55), saldo 1,60 · J18 Zaidu (1,30) → Dahl: 2,90 disponíveis, margem 0,15. Se o Dahl subir acima de 2,90 (6+ pts em duas jornadas), faz-se antes Fukui (0,90) → um MED de 0,50 e o Dahl entra na J19.',
-      'Férias (metade do vencedor nas rondas 1-10: 39 a 61, média 47; tu passaste-a em 8 de 10): guardar para as rondas com esperado ≤47 (núcleo Porto/Benfica fora com adversários fortes ou 3+ titulares fora). Usáveis até à ronda 26.'
+      'Transferência (plano Dahl): Samu (1,05) → Selvi Clúa (Casa Pia, 0,55), saldo 1,60. O Casa Pia joga a 10 jan em Viseu e não tem nada a ver com a Taça da Liga.',
+      'Onze 3-5-2 (45,3 de média nos dois cenários): Diogo Costa · Bednarek, Strata, Spencer · Gabri Veiga ©, Messeguem, Gil Martins, Kahraman, Fukui · Pavlidis, Barbero. Ficam de fora Zaidu, Prestianni e Echeverri para não somar mais Porto/Benfica no onze.',
+      'Banco, por esta ordem: Lucas França, Echeverri, Flávio Gonçalves, Buatu. Sem o Porto entram França (Diogo Costa), Echeverri (Gabri Veiga, herda a braçadeira) e Buatu (Bednarek). Sem o Benfica entra o Flávio Gonçalves (Pavlidis) e o capitão continua o Gabri Veiga.',
+      'Treinador: Sporting. Joga hoje em casa com o Santa Clara e a Taça da Liga não lhe toca. O do Porto e o do Benfica são uma aposta 50/50.',
+      'Férias: não. Valem metade do vencedor (42-49 nas rondas 1-10) e o esperado é ≈45 + treinador. Numa ronda em que todos perdem o Porto ou o Benfica, o vencedor deve fazer menos, e as férias valem menos.',
+      'Números aproximados: usam a força das equipas da J16, porque as odds da J17 ainda não foram recolhidas. Corre o coletor do Sofascore antes das 20:15 para afinar.'
     ],
     risks: [
-      'Bednarek está a um amarelo do castigo: se for amarelado com o Nacional, falha a J17.',
-      'Fecho no domingo e o Benfica–Sporting é na terça: no Sporting, o Luis Suárez arrisca castigo (4.º amarelo) e o treinador está a testar 3 centrais. Não mexe no teu onze, mas pesa no resultado do dérbi.',
-      'Três jogadores do Benfica no dérbi (Pavlidis ©, Prestianni, Echeverri): se o Benfica falhar, a ronda ressente-se. O treinador do Porto compensa parte.',
-      'Strata e Samu são do Vitória, que só joga a 3 jan: os pontos chegam no fim da jornada.',
-      'Preços das capturas de 27 dez (V.A.); para o teu plantel conta o menor entre a compra e o V.A.'
+      'Só há 3 substituições. Sem o Porto gastam-se as 3 (Costa, Bednarek, Veiga). Se amanhã Kahraman, Messeguem (Moreirense–Académico) ou Strata (Vitória–Rio Ave) se lesionarem ou forem expulsos, fica um 0 sem substituto.',
+      'Datas do Braga–Porto em conflito nas fontes (12 jan no O Jogo; 10 fev no Dia de Jogo). O adiamento do Arouca–Benfica, se o Benfica for à final, não está confirmado em nenhuma fonte.',
+      'Bednarek estava a um amarelo do castigo antes do Porto–Nacional: confirma se viu amarelo na J16.',
+      'A equipa fica fechada às 20:15 de hoje para toda a jornada: não há mudanças depois da Taça da Liga.'
     ],
     adjust: [],
     sources: [
-      { source: 'Jogos e horas da 16.ª jornada (SAPO, 25 dez)', url: 'https://sapo.pt/artigo/16-jornada-da-liga-portugal-horas-derbi-na-luz-e-contas-da-tabela-6b2e422a4ecad1b7e56869fe' },
-      { source: 'FC Porto–Nacional: onze provável e ausências (Flashscore)', url: 'https://www.flashscore.pt/noticias/futebol-liga-portugal-betclic-fc-porto-nacional-onde-ver-antevisao-onzes-provaveis-e-odds/xx2TWoK6/' },
-      { source: 'Benfica–Sporting: odds e Suárez (Dia de Jogo, 24 dez)', url: 'https://diadejogo.pt/prognosticos/prognostico-benfica-sporting-cp-2026-12-24' },
-      { source: 'Sporting testa três centrais para o dérbi (Dia de Jogo, 27 dez)', url: 'https://diadejogo.pt/noticias/fonseca-testa-tres-centrais-para-o-derbi-na-luz-2026-12-27' },
-      { source: 'Estoril–Alverca: Ferro e Davy Gui castigados (Dia de Jogo, 25 dez)', url: 'https://diadejogo.pt/prognosticos/prognostico-estoril-alverca-2026-12-25' },
-      { source: 'Marítimo–Braga: Guzzo em dúvida (Dia de Jogo, 23 dez)', url: 'https://diadejogo.pt/prognosticos/prognostico-maritimo-sc-braga-2026-12-23' }
+      { source: 'Sporting–Santa Clara abre a jornada 17 às 20:30 (Dia de Jogo, 2 jan)', url: 'https://diadejogo.pt/noticias/liga-agenda-2027-01-02' },
+      { source: 'Braga–Porto depende do clássico com o Benfica (Dia de Jogo, 30 dez)', url: 'https://diadejogo.pt/noticias/braga-fc-porto-depende-do-classico-com-o-benfica-2026-12-30' },
+      { source: 'Datas possíveis do Braga–Porto (O Jogo, 30 dez)', url: 'https://www.ojogo.pt/futebol/artigo/dependente-da-taca-da-liga-as-possiveis-datas-para-o-braga-fc-porto/18164160' },
+      { source: 'Calendário da Liga (Dia de Jogo)', url: 'https://diadejogo.pt/liga/calendario' },
+      { source: 'Final Four da Taça da Liga em Leiria, 5-9 jan (Jornal de Leiria)', url: 'https://www.jornaldeleiria.pt/noticia/final-four-da-taca-da-liga-volta-a-jogar-se-em-leiria' }
     ]
   },
   ucl: {
